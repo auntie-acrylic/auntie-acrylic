@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auntie Acrylic</title>
+<meta name="description" content="A personal agent that knits your to-do list into one very ugly sweater. Kevin the cat has to wear it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Auntie Acrylic"><meta property="og:description" content="She knits your to-do list into one very ugly sweater. Kevin has to wear it."><meta property="og:type" content="website"><meta property="og:image" content="OG_BASE/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4 1 11l4 6 3-2v13h16V15l3 2 4-6-8-7c-2 4-12 4-14 0Z' fill='%23d0142c'/%3E%3Cpath d='M8 19h16v3H8Z' fill='%23ffd21a'/%3E%3Cpath d='m16 8 2 4h-4Z' fill='%23b2f12c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Neue:wght@400;700&family=Mountains+of+Christmas:wght@700&display=swap">
+<style>
+/* A mall photo studio, 1987: laser backdrop, gold frame, one cat, no consent. */
+*{box-sizing:border-box}html{height:100%;background:#1b0b4b}
+body{margin:0;min-height:100%;color:#2a1220;font:17px/1.4 'Comic Neue','Comic Sans MS',cursive;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px #d0142c}
+#laser{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+#frame{position:fixed;inset:0;z-index:6;pointer-events:none;border:16px solid;border-image:linear-gradient(135deg,#fff3b0,#c98d10 18%,#ffe27a 36%,#8a5a00 54%,#ffd95a 74%,#a8740a) 16;box-shadow:inset 0 0 0 4px #6b4300,inset 0 0 0 7px #ffe27a,inset 0 0 70px #0009}
+.bow{position:fixed;top:-6px;width:170px;z-index:7;pointer-events:none}.bow.a{left:-34px;transform:rotate(-38deg)}.bow.b{right:-34px;transform:rotate(38deg)}
+.top{position:absolute;z-index:4;top:84px;left:78px}
+h1{margin:0;font:400 clamp(38px,5.6vw,84px)/.92 Anton,Impact,sans-serif;font-style:italic;color:transparent;background:linear-gradient(180deg,#ff3ea5 12%,#ffd21a 42%,#b2f12c 60%,#19d3ff 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px #fff;filter:drop-shadow(3px 3px 0 #ff00a8) drop-shadow(3px 3px 0 #5a14b8) drop-shadow(3px 3px 0 #2a0670);transform:skewY(-7deg);transform-origin:0 0;padding:4px 14px 6px 4px;width:max-content}
+.top p{margin:26px 0 0;max-width:250px;color:#fff;font-weight:700;font-size:18px;text-shadow:0 2px 0 #2a0670}
+.burst{position:absolute;z-index:3;width:150px;left:92px;top:392px;transform:rotate(-14deg)}
+.knobs{position:absolute;z-index:4;top:104px;right:52px;display:grid;gap:14px;width:158px}
+.knobs button{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;border:0;border-radius:12px;font:700 19px/1.1 'Comic Neue','Comic Sans MS',cursive;color:#fff;text-align:left;background:var(--c);outline:2.5px dashed #ffffffb0;outline-offset:-7px;box-shadow:0 6px 0 var(--d)}
+.knobs button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--d)}.knobs svg{width:26px;height:26px;flex:none}.knobs button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.knobs [aria-pressed=true]{background:#ffd21a;color:#2a1220}
+#stage{position:relative;width:max-content;margin:0 auto;padding:30px 0 210px}
+#cat{display:block;position:relative;z-index:2;margin:0 auto;width:calc(var(--cw)*50);margin-bottom:calc(var(--cw)*-8.5);pointer-events:none}
+#wool{position:relative;width:max-content;filter:drop-shadow(0 14px 0 #12062e88)}#knit{display:block}
+#over{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#over>*:not(#nd){transition:opacity .5s}#over.bare>*:not(#nd){opacity:0}
+.patch{position:absolute;border:0;background:none;padding:0;border-radius:6px}.patch:hover{box-shadow:0 0 0 4px #fff}
+.pop{position:absolute;z-index:5;width:236px;background:#fffbe9;border:3px solid #2a1220;border-radius:10px;padding:12px 14px;box-shadow:7px 7px 0 #2a1220;transform:rotate(-1.5deg)}
+.pop b{display:block;font-size:19px;line-height:1.2}.pop p{margin:2px 0 10px}.pop div{display:flex;gap:8px}.pop button{flex:1;min-height:44px;border:2px solid #2a1220;border-radius:8px;background:#fff;font-weight:700}.pop button:first-child{background:#0c8a40;color:#fff}
+/* lights */
+.led .bulb{fill:var(--k)}.led .glow{fill:var(--k);opacity:.5;animation:tw 1.5s calc(var(--i)*-.37s) infinite alternate}@keyframes tw{0%,35%{opacity:.08}100%{opacity:.62}}
+[data-lights=chase] .glow{animation:ch .84s calc(var(--i)*-.12s) infinite}@keyframes ch{0%{opacity:.95}40%,100%{opacity:.05}}
+[data-lights=party] .glow{animation:ch .4s calc(var(--i)*-.17s) infinite}[data-lights=red] .led{--k:#ff1c1c!important}[data-lights=off] .glow{opacity:0;animation:none}
+.thread{animation:sway 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#nd{transition:opacity .3s}.click{animation:click .24s linear infinite alternate}@keyframes click{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.lid{transition:transform .35s}[data-mood=think] .lid{transform:translateY(-16px)}[data-mood=party] .lid{transform:translateY(-34px)}[data-mood=judge] .lid{transform:translateY(9px)}
+/* gift tag */
+.tag{position:fixed;z-index:8;left:50%;bottom:28px;transform:translateX(-50%);width:min(760px,calc(100vw - 60px));background:#f6dba3;border:3px solid #7a4a1c;border-radius:16px;padding:12px 16px 12px 74px;box-shadow:0 7px 0 #5b3410}
+.tag::before{content:"";position:absolute;inset:5px;border:2px dashed #b9823f;border-radius:11px;pointer-events:none}
+#ball{position:absolute;left:14px;top:50%;width:48px;height:48px;margin-top:-24px;transition:transform .25s}
+#say{margin:0 0 8px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}#say span{color:#a3122a}
+.tag form{display:flex;gap:10px;position:relative}.tag input{flex:1;min-width:0;height:48px;border:2.5px solid #2a1220;border-radius:9px;background:#fff;padding:0 12px;font-size:17px;font-weight:700}
+.tag form button{height:48px;padding:0 20px;border:2.5px solid #2a1220;border-radius:9px;background:#d0142c;color:#fff;font-weight:700;font-size:18px;white-space:nowrap}.tag form button:disabled{background:#8b6b6f;cursor:wait}
+.try{display:flex;gap:8px;margin-top:9px;overflow-x:auto;position:relative;scrollbar-width:none}.try button{flex:none;min-height:34px;border:2px solid #7a4a1c;border-radius:99px;background:#fff3d6;padding:3px 13px;font-size:15px;font-weight:700}
+dialog{border:0;padding:0;background:none;max-width:min(900px,calc(100vw - 24px));max-height:calc(100vh - 40px);color:#2a1220}dialog::backdrop{background:#12062ecc}
+.paper{background:#fffbe9;border:4px solid #2a1220;padding:22px 26px 24px;border-radius:6px;box-shadow:inset 0 0 0 5px #fffbe9,inset 0 0 0 7px #d0142c}.paper h2{margin:0 0 4px;font:700 36px/1.05 'Mountains of Christmas','Comic Neue',cursive;color:#a3122a}
+.paper .x{float:right;min-height:44px;min-width:78px;border:2px solid #2a1220;border-radius:8px;background:#fff;font-weight:700}
+#rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:20px;border-top:10px solid #8a4a20;padding-top:0}#rail figure{margin:0;text-align:center}#rail canvas{max-width:100%;height:auto!important}#rail b{display:block;font-size:19px;line-height:1.2}#rail button{min-height:44px;margin-top:8px;border:2px solid #2a1220;border-radius:8px;background:#ffd21a;font-weight:700;padding:0 14px}
+.care{width:380px;max-width:100%;text-align:center;background:#fff;border-radius:3px}.care h2{color:#1a1a1a;font:700 27px/1.1 'Comic Neue',cursive;margin-top:8px}.care .wash{display:flex;justify-content:center;gap:16px;margin:14px 0}.care .wash svg{width:42px;height:42px}.care dl{margin:14px 0 0;text-align:left;font-size:16px}.care dt{font-weight:700;border-top:1.5px solid #1a1a1a;padding-top:6px}.care dd{margin:0 0 8px;overflow-wrap:anywhere}.care pre{margin:4px 0 0;padding:8px 10px;background:#fff3d6;border:2px dashed #b9823f;border-radius:6px;font:700 14px/1.5 'Comic Neue','Comic Sans MS',cursive;white-space:pre-wrap}
+.off{width:420px;max-width:100%}.off input{width:100%;height:48px;border:2.5px solid #2a1220;border-radius:9px;padding:0 12px;margin:12px 0;font-weight:700}.off button.go{height:50px;width:100%;border:2.5px solid #2a1220;border-radius:9px;background:#7527cf;color:#fff;font-weight:700;font-size:18px}
+@media(max-width:1180px){.burst{display:none}.top p{max-width:190px;font-size:16px}.knobs{top:88px;right:40px;gap:9px;width:146px}.knobs button{min-height:46px;font-size:17px;padding:6px 12px}.knobs svg{width:22px;height:22px}}
+@media(max-width:779px){#frame{border-width:8px}.bow{width:78px}.bow.a{left:-16px}.bow.b{right:-16px}.top{top:24px;left:68px}h1{font-size:31px}.top p{display:none}.knobs{top:88px;left:0;right:0;width:auto;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 16px}.knobs button{flex-direction:column;gap:3px;min-height:56px;padding:6px 2px;font-size:14px;text-align:center;justify-content:center;outline-offset:-5px;outline-width:2px}.knobs svg{width:21px;height:21px}
+#stage{padding-top:138px;padding-bottom:190px;margin:0}#cat{width:calc(var(--cw)*39);margin-bottom:calc(var(--cw)*-6.5)}#say:not(.err){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tag{bottom:14px;width:calc(100vw - 26px);padding:10px 12px}#ball{display:none}.tag form button{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lights="twinkle">
+<svg id="laser" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1a6b"/><stop offset=".45" stop-color="#4a1290"/><stop offset="1" stop-color="#0b2c86"/></linearGradient>
+<radialGradient id="m1"><stop stop-color="#e02fb0" stop-opacity=".55"/><stop offset="1" stop-color="#e02fb0" stop-opacity="0"/></radialGradient><radialGradient id="m2"><stop stop-color="#1fb6ff" stop-opacity=".5"/><stop offset="1" stop-color="#1fb6ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="1000" fill="url(#sky)"/><ellipse cx="420" cy="260" rx="520" ry="330" fill="url(#m1)"/><ellipse cx="1240" cy="700" rx="560" ry="380" fill="url(#m2)"/><ellipse cx="1180" cy="180" rx="360" ry="240" fill="url(#m1)"/><g id="beams" stroke-linecap="round"></g></svg>
+<div id="frame" aria-hidden="true"></div>
+<svg class="bow a" viewBox="0 0 170 120" aria-hidden="true"><g id="bow"><path d="M78 58 40 118 66 106 74 120 94 64Z" fill="#a30d20"/><path d="M92 58 130 118 104 106 96 120 76 64Z" fill="#c2122a"/><path d="M84 50C52 4 4 10 10 48S54 88 84 58Z" fill="#e0213a"/><path d="M84 52C58 28 28 30 26 48S56 66 84 56Z" fill="#8e0b1d"/><path d="M86 50C118 4 166 10 160 48S116 88 86 58Z" fill="#e0213a"/><path d="M86 52C112 28 142 30 144 48S114 66 86 56Z" fill="#8e0b1d"/><rect x="70" y="38" width="30" height="32" rx="9" fill="#ff4a5f"/></g></svg>
+<svg class="bow b" viewBox="0 0 170 120" aria-hidden="true"><use href="#bow"/></svg>
+
+<header class="top"><h1>Auntie<br>Acrylic</h1><p>She knits your to-do list into one very ugly sweater. Kevin has to wear it.</p></header>
+<svg class="burst" viewBox="-80 -80 160 160" aria-hidden="true"><path id="star" fill="#ffd21a" stroke="#d0142c" stroke-width="4"/><text text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="29" fill="#d0142c"><tspan x="0" y="-8">100%</tspan><tspan x="0" y="22" font-size="23">acrylic</tspan></text></svg>
+<nav class="knobs" aria-label="Sweater controls">
+  <button id="b-jingle" aria-pressed="false" style="--c:#d0142c;--d:#7a0716"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v.4A6.5 6.5 0 0 0 5.5 11v5L3 19h18l-2.500-3v-5A6.500 6.500 0 0 0 14 4.400V4a2 2 0 0 0-2-2ZM9 20.500a3 3 0 0 0 6 0Z"/></svg><span>Jingle</span></button>
+  <button id="b-off" style="--c:#7527cf;--d:#43107f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8 21 19M8.500 16 21 5"/></svg><span>Cast off</span></button>
+  <button id="b-closet" style="--c:#0c8a40;--d:#06502a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 6a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800L22 18H2l10-8"/></svg><span>Closet <span id="n-closet"></span></span></button>
+  <button id="b-care" style="--c:#ff3ea5;--d:#a50e60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l2 12h14l2-12c-2 2-4 2-6 0s-4-2-6 0-4 2-6 0Z"/></svg><span>Care label</span></button>
+</nav>
+
+<main id="stage">
+  <svg id="cat" viewBox="0 -62 400 340" role="img" aria-label="Kevin, a ginger cat who did not agree to this" data-mood="calm">
+    <path d="M92 134 66 34Q70 18 88 28L182 90Z" fill="#e07b1f"/><path d="M102 114 86 54 150 96Z" fill="#ffb6c4"/><path d="M308 134 334 34Q330 18 312 28L218 90Z" fill="#c9660f"/><path d="M298 114 314 54 250 96Z" fill="#f59cb0"/>
+    <path d="M200 60C264 60 314 92 328 140L356 148 334 164 360 184 332 190 350 216 318 214C294 258 248 274 200 274S106 258 82 214L50 216 68 190 40 184 66 164 44 148 72 140C86 92 136 60 200 60Z" fill="#f2922e"/>
+    <path d="M200 60C264 60 314 92 328 140L356 148 334 164 360 184 332 190 350 216 318 214C294 258 248 274 200 274C262 250 300 200 296 150 294 108 256 74 200 60Z" fill="#d9741a"/>
+    <path d="M200 66V106M172 72Q176 92 182 106M228 72Q224 92 218 106M74 158H106M70 178H102M326 158H294M330 178H298" stroke="#a8480a" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <ellipse cx="174" cy="210" rx="42" ry="31" fill="#fff3df"/><ellipse cx="226" cy="210" rx="42" ry="31" fill="#fbe6c8"/><ellipse cx="200" cy="238" rx="32" ry="20" fill="#fff3df"/>
+    <path d="M182 180Q200 170 218 180 214 197 200 201 186 197 182 180Z" fill="#e8577a"/><path d="M200 201V212M164 236Q180 214 200 213 220 214 236 236" stroke="#5a2410" stroke-width="6.500" stroke-linecap="round" fill="none"/><path d="M213 230L220 210 228 229Z" fill="#fff" stroke="#5a2410" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M132 204 34 188M132 214 30 220M268 204 366 188M268 214 370 220" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>
+    <g id="eyes"><clipPath id="cl"><circle cx="142" cy="150" r="38"/></clipPath><clipPath id="cr"><circle cx="258" cy="150" r="38"/></clipPath>
+      <circle cx="142" cy="150" r="38" fill="#fff"/><circle cx="258" cy="150" r="38" fill="#fff"/><g class="pupil" data-x="142" data-y="150"><circle cx="142" cy="150" r="18" fill="#17101a"/><circle cx="136" cy="143" r="6" fill="#fff"/></g><g class="pupil" data-x="258" data-y="150"><circle cx="258" cy="150" r="18" fill="#17101a"/><circle cx="252" cy="143" r="6" fill="#fff"/></g>
+      <g clip-path="url(#cl)"><path class="lid" d="M90 60H200V160L90 132Z" fill="#e07b1f" stroke="#7a3206" stroke-width="6"/></g><g clip-path="url(#cr)"><path class="lid" d="M310 60H200V160L310 132Z" fill="#c9660f" stroke="#7a3206" stroke-width="6"/></g>
+      <circle cx="142" cy="150" r="38" fill="none" stroke="#2a1220" stroke-width="5.500"/><circle cx="258" cy="150" r="38" fill="none" stroke="#2a1220" stroke-width="5.500"/></g>
+    <g transform="rotate(-7 206 60)"><path d="M122 58C132-12 184-46 246-40 312-34 348 6 360 66 338 34 310 26 286 58Z" fill="#d0142c"/><path d="M246-40C312-34 348 6 360 66 338 34 310 26 286 58H244C270 20 268-16 246-40Z" fill="#8e0b1d"/><rect x="104" y="42" width="200" height="38" rx="19" fill="#fff5e1"/><path d="M104 62a19 19 0 0 0 19 18h162a19 19 0 0 0 19-18Z" fill="#e3d3b8"/><g id="pom" transform="translate(362 76)"></g></g>
+  </svg>
+  <div id="wool"><canvas id="knit" role="img" aria-label="An ugly knitted sweater"></canvas><svg id="over" aria-hidden="true"></svg><div id="patches"></div></div>
+</main>
+
+<section class="tag" aria-label="Talk to Auntie">
+  <svg id="ball" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ff3ea5"/><path d="M5 18Q24 8 43 18M3 25Q24 16 45 25M6 34Q24 24 42 34M14 5Q22 24 13 43M22 2Q32 24 22 46M32 4Q42 24 33 44" stroke="#a50e60" stroke-width="2.600" fill="none"/></svg>
+  <p id="say" aria-live="polite"><span>Auntie:</span> untangling the yarn...</p>
+  <form id="ask"><input id="q" maxlength="300" autocomplete="off" placeholder="Remind me to..." aria-label="Tell Auntie what you need to do"><button id="go">Knit it</button></form>
+  <div class="try" id="try"></div>
+</section>
+
+<dialog id="d-closet"><div class="paper"><button class="x">Close</button><h2>The family closet</h2><p id="c-note" style="margin:0"></p><div id="rail"></div></div></dialog>
+<dialog id="d-care"><div class="paper care"><button class="x">Close</button><h2 style="clear:both">100% ACRYLIC</h2><div>Made by Auntie on a Fly.io Sprite.<br>Naps when you leave. Never forgets.</div>
+  <div class="wash" aria-label="Do not wash, do not iron, do not question"><svg viewBox="0 0 42 42" fill="none" stroke="#1a1a1a" stroke-width="2.800"><path d="M4 12l4 24h26l4-24c-4 4-7 4-10 0s-6-4-9 0-7 4-15 0M4 38 38 6"/></svg><svg viewBox="0 0 42 42" fill="none" stroke="#1a1a1a" stroke-width="2.800"><path d="M6 32h30l-5-18H18M6 32c1-8 6-11 12-11h16M4 38 38 6"/></svg><svg viewBox="0 0 42 42" fill="none" stroke="#1a1a1a" stroke-width="2.800"><circle cx="21" cy="21" r="16"/><path d="M16 17q0-6 5-6t5 5q0 3-5 6v3M21 30v.5"/></svg></div><dl id="facts"></dl></div></dialog>
+<dialog id="d-off"><form class="paper off" id="f-off"><button type="button" class="x">Close</button><h2>Cast off</h2><p style="margin:0;clear:both">This sweater goes in the closet as it is, unfinished chores and all. What is it called?</p><input id="off-name" maxlength="40" autocomplete="off" aria-label="Sweater name" placeholder="Regret in Six Colors"><button class="go">Hang it up</button></form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

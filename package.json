@@ -1,0 +1,8 @@
+{
+  "name": "auntie-acrylic",
+  "version": "1.0.0",
+  "description": "A personal agent that knits your to-do list into one very ugly sweater",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
